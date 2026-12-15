@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 – 2026-12-15
+- Skizze: Fortschritt als Maßkette unter der Skizze (Skizze · Farbe · Entwurf).
+  Abschnitte so lang wie die Phasen, Linie zeichnet sich synchron mit, verblasst in der
+  Entwurfsphase mit der Farbe (kein Sprung beim Neustart). Bewegt sich mit der Kamera.
+  Farbe über `--orea-sketch-ink` am Embed-div änderbar (Standard Nachtpetrol #0D2127).
+
 ## 1.0.1 – 2026-12-15
 - Skizze: Rückweg ohne Zwischenstand mit harten Linien. Unter der noch voll deckenden
   Farbe gehen die Linien unsichtbar auf Vorzeichnungsstärke zurück, danach zieht sich

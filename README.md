@@ -76,6 +76,10 @@ WebGL-Shader, Loop ≈ 25,5 s, startet erst, wenn die Section im Bild ist:
    Vorzeichnung zurück; dann zieht sich die Farbe langsam fleckig zurück.
 4. Der Stift zieht die Skizze über der Vorzeichnung neu – kein leeres Blatt.
 
+Unter der Skizze zeigt eine Maßkette den Fortschritt (Skizze · Farbe · Entwurf),
+wie die Bemaßung einer technischen Zeichnung. Farbe: `--orea-sketch-ink`
+(Standard #0D2127). Bei reduzierter Bewegung wird sie nicht angezeigt.
+
 Gerendert wird nur, wenn sich ein Wert ändert; außerhalb des Viewports pausiert alles.
 
 ### Assets

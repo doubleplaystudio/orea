@@ -9,6 +9,8 @@
       zurück; dann zieht sich die Farbe langsam fleckig zurück und gibt
       direkt die blasse Vorzeichnung frei – ohne Zwischenstand mit harten Linien
    4) Der Stift zieht die Skizze über der Vorzeichnung neu → kein leeres Blatt
+   Fortschritt: Unter der Skizze zeichnet sich eine Maßkette mit
+   (Skizze · Farbe · Entwurf), wie die Bemaßung einer technischen Zeichnung.
    Tiefe: Die Kamera driftet langsam und folgt leicht der Maus
    (optional Horizont und frühere Entwürfe im Hintergrund, siehe Embed).
 */
@@ -27,7 +29,11 @@ export function initSketch() {
       ${layer("horizon", "horizon")}
       ${layer("draft1", "draft1")}
       ${layer("draft2", "draft2")}
-      <div class="orea-sketch__layer orea-sketch__sheet"><canvas></canvas></div>
+      <div class="orea-sketch__layer orea-sketch__sheet"><canvas></canvas>${reduce ? "" : `
+        <div class="orea-sketch__dim">
+          <span class="orea-sketch__dim-base"></span>
+          <span class="orea-sketch__dim-fill"></span>
+        </div>`}</div>
     </div>`;
   const world = root.querySelector(".orea-sketch__world");
   const sheet = root.querySelector(".orea-sketch__sheet");
@@ -185,17 +191,61 @@ export function initSketch() {
     onRepeat: () => { state.trace = 1; render(); } })
     .set(state, { draw: 0, fade: 0 })
     .to(state, { draw: 1.002, duration: DRAW_SECONDS, ease: "none" })           // Stift (Tempo steckt in der Zeit-Karte)
-    .to(state, { wash: 1, duration: 4.8, ease: "power1.inOut" }, "+=.7")        // Farbe läuft ein
+    .addLabel("farbe", "+=.7")
+    .to(state, { wash: 1, duration: 4.8, ease: "power1.inOut" }, "farbe")       // Farbe läuft ein
     // Reset: solange die Farbe noch voll deckt, sind die gezeichneten Linien
     // unsichtbar (die Linien liefert der farbige Scan). Genau dann gehen sie
     // auf Vorzeichnungsstärke zurück – unbemerkt. Danach zieht sich die Farbe
     // langsam zurück und gibt direkt die blasse Vorzeichnung frei.
-    .set(state, { fade: 1 }, "+=2.8")
+    .addLabel("entwurf", "+=2.8")
+    .set(state, { fade: 1 }, "entwurf")
     // Farbe zieht sich langsam zurück – nur im Bereich, in dem die Flecken
     // tatsächlich wechseln (.70 → .33), damit es gleichmäßig über die Dauer läuft
     .fromTo(state, { wash: .70 }, { wash: .33, duration: 4.6, ease: "none", immediateRender: false })
     .set(state, { wash: 0 })
     .to({}, { duration: 1 });                                                   // kurz nur Vorzeichnung
+
+  /* ---------- Fortschritt: Maßkette unter der Skizze ----------
+     Drei Abschnitte, so lang wie die Phasen dauern. Die Grundlinie ist blass
+     wie die Vorzeichnung, darüber zeichnet sich die Linie synchron zum Ablauf.
+     In der Phase „Entwurf“ verblasst sie zusammen mit der Farbe – beim
+     nächsten Durchlauf beginnt sie unsichtbar bei null, also ohne Sprung. */
+  const dim = sheet.querySelector(".orea-sketch__dim");
+  let updateDim = () => {};
+  if (dim) {
+    const T = tl.duration();
+    const bounds = [0, tl.labels.farbe, tl.labels.entwurf, T];
+    const names = ["Skizze", "Farbe", "Entwurf"];
+    const pct = (t) => (t / T * 100).toFixed(3) + "%";
+    // Anschlagstriche an jeder Grenze, schräge Maßstriche an den Enden
+    bounds.forEach((b, i) => {
+      const tick = document.createElement("span");
+      tick.className = "orea-sketch__dim-tick" + (i === 0 || i === bounds.length - 1 ? " is-end" : "");
+      tick.style.left = pct(b);
+      dim.appendChild(tick);
+    });
+    const labels = names.map((n, i) => {
+      const l = document.createElement("span");
+      l.className = "orea-sketch__dim-label";
+      l.textContent = n;
+      l.style.left = pct((bounds[i] + bounds[i + 1]) / 2);
+      dim.appendChild(l);
+      return l;
+    });
+    const fill = dim.querySelector(".orea-sketch__dim-fill");
+    let phase = -1;
+    updateDim = () => {
+      const t = tl.time();
+      fill.style.transform = `scaleX(${(t / T).toFixed(4)})`;
+      // In der Entwurfsphase mit der Farbe verblassen
+      const out = t > bounds[2] ? (t - bounds[2]) / (T - bounds[2]) : 0;
+      fill.style.opacity = (1 - Math.min(1, out * 1.15)).toFixed(3);
+      const p = t < bounds[1] ? 0 : t < bounds[2] ? 1 : 2;
+      if (p !== phase) { phase = p; labels.forEach((l, i) => l.classList.toggle("is-active", i === p)); }
+    };
+    tl.eventCallback("onUpdate", () => { render(); updateDim(); });
+    updateDim();
+  }
 
   /* ---------- Start erst, wenn die Section im Bild ist; außerhalb pausieren ---------- */
   let visible = false, started = false;
