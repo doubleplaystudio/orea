@@ -30,10 +30,14 @@ dist/                   gebaute Dateien – nicht von Hand bearbeiten
 1. Nur in `src/` arbeiten. `npm install` einmalig, dann `npm run build`
    (oder `npm run watch`). Nach dem Push auf `main` baut eine GitHub Action
    `dist/` automatisch, wenn es nicht schon gebaut ist.
-2. Version in `package.json` hochzählen, committen, Tag setzen (`v1.0.1` …) und pushen.
-3. In Webflow die Versionsnummer in head.html und footer.html tauschen.
+2. Version in `package.json` hochzählen, committen und pushen.
+3. Auf GitHub einen Release mit dem Tag anlegen (`v1.0.1` …) – **bevor** die neue
+   Version irgendwo aufgerufen wird, sonst cached jsDelivr einen 404.
+4. In Webflow die Versionsnummer in head.html und footer.html tauschen.
    jsDelivr cached feste Versionen dauerhaft – deshalb immer neue Version
-   statt `@main`.
+   statt `@main`. Hängt trotzdem ein 404 im Cache:
+   `https://purge.jsdelivr.net/gh/doubleplaystudio/orea@VERSION/dist/orea.min.js`
+   (und dasselbe für `orea.min.css`) aufrufen.
 
 Weitere Ordner: `assets/skizze/` (Bilder, liegen auch in den Webflow-Assets),
 `tools/skizze/` (Zeichenreihenfolge erzeugen), `prototypes/` (zum Anschauen).
@@ -64,12 +68,12 @@ selbst und beendet sie gezielt.
 
 ## 03 · Skizzen-Animation „Mit Liebe zum Handwerk“
 
-WebGL-Shader, Loop ≈ 24,5 s, startet erst, wenn die Section im Bild ist:
+WebGL-Shader, Loop ≈ 25,5 s, startet erst, wenn die Section im Bild ist:
 
 1. Die Skizze entsteht Strich für Strich wie von Hand (Konstruktion → Einbauten → Details).
 2. Farbe läuft fleckig ein (Aquarell, Pigment am Rand), Kontaktschatten am Boden.
-3. Farbe zieht sich zurück, die Linien sinken in aufsteigendem Papiernebel auf
-   eine blasse Vorzeichnung zurück.
+3. Unter der noch deckenden Farbe gehen die Linien unsichtbar auf eine blasse
+   Vorzeichnung zurück; dann zieht sich die Farbe langsam fleckig zurück.
 4. Der Stift zieht die Skizze über der Vorzeichnung neu – kein leeres Blatt.
 
 Gerendert wird nur, wenn sich ein Wert ändert; außerhalb des Viewports pausiert alles.

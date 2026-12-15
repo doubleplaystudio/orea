@@ -5,8 +5,9 @@
    1) Die Skizze entsteht Strich für Strich wie von Hand
       (Konstruktion → Einbauten → Details)
    2) Farbe läuft fleckig ins Papier, Kontaktschatten am Boden
-   3) Farbe zieht sich fleckig zurück, die Linien sinken in einem von unten
-      aufsteigenden Papiernebel auf eine blasse Vorzeichnung zurück
+   3) Unter der Farbe (unsichtbar) gehen die Linien auf Vorzeichnungsstärke
+      zurück; dann zieht sich die Farbe langsam fleckig zurück und gibt
+      direkt die blasse Vorzeichnung frei – ohne Zwischenstand mit harten Linien
    4) Der Stift zieht die Skizze über der Vorzeichnung neu → kein leeres Blatt
    Tiefe: Die Kamera driftet langsam und folgt leicht der Maus
    (optional Horizont und frühere Entwürfe im Hintergrund, siehe Embed).
@@ -185,9 +186,16 @@ export function initSketch() {
     .set(state, { draw: 0, fade: 0 })
     .to(state, { draw: 1.002, duration: DRAW_SECONDS, ease: "none" })           // Stift (Tempo steckt in der Zeit-Karte)
     .to(state, { wash: 1, duration: 4.8, ease: "power1.inOut" }, "+=.7")        // Farbe läuft ein
-    .to(state, { wash: 0, duration: 1.8, ease: "power1.inOut" }, "+=2.8")       // Farbe zieht sich zurück
-    .to(state, { fade: 1, duration: 2.6, ease: "power1.inOut" }, "-=.4")        // Linien sinken in den Nebel
-    .to({}, { duration: .6 });                                                  // kurz nur Vorzeichnung
+    // Reset: solange die Farbe noch voll deckt, sind die gezeichneten Linien
+    // unsichtbar (die Linien liefert der farbige Scan). Genau dann gehen sie
+    // auf Vorzeichnungsstärke zurück – unbemerkt. Danach zieht sich die Farbe
+    // langsam zurück und gibt direkt die blasse Vorzeichnung frei.
+    .set(state, { fade: 1 }, "+=2.8")
+    // Farbe zieht sich langsam zurück – nur im Bereich, in dem die Flecken
+    // tatsächlich wechseln (.70 → .33), damit es gleichmäßig über die Dauer läuft
+    .fromTo(state, { wash: .70 }, { wash: .33, duration: 4.6, ease: "none", immediateRender: false })
+    .set(state, { wash: 0 })
+    .to({}, { duration: 1 });                                                   // kurz nur Vorzeichnung
 
   /* ---------- Start erst, wenn die Section im Bild ist; außerhalb pausieren ---------- */
   let visible = false, started = false;
