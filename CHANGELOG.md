@@ -1,5 +1,8 @@
 # Changelog
 
+> 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen – Stand entspricht 1.0.1.
+> Der nächste Release ist 1.0.3.
+
 ## 1.0.1 – 2026-12-15
 - Skizze: Rückweg ohne Zwischenstand mit harten Linien. Unter der noch voll deckenden
   Farbe gehen die Linien unsichtbar auf Vorzeichnungsstärke zurück, danach zieht sich
