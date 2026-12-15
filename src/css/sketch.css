@@ -37,28 +37,3 @@
   @media (max-width: 767px) {
     .orea-sketch { --orea-sketch-x: 50%; --orea-sketch-y: 40%; --orea-sketch-w: 112vw; }
   }
-
-  /* Fortschritt: Maßkette unter der Skizze (Teil der Zeichnung, bewegt sich mit) */
-  .orea-sketch__dim {
-    --orea-dim-ink: var(--orea-sketch-ink, #0D2127);
-    position: absolute; left: 8%; right: 8%; top: calc(100% + 22px); height: 1px;
-    color: var(--orea-dim-ink); pointer-events: none;
-  }
-  .orea-sketch__dim-base, .orea-sketch__dim-fill { position: absolute; inset: 0; background: currentColor; }
-  .orea-sketch__dim-base { opacity: .18; }
-  .orea-sketch__dim-fill { opacity: 1; transform: scaleX(0); transform-origin: 0 50%; will-change: transform, opacity; }
-  .orea-sketch__dim-tick { position: absolute; top: -5px; width: 1px; height: 11px; background: currentColor; opacity: .35; }
-  /* schräge Maßstriche an den Enden, wie im Preloader */
-  .orea-sketch__dim-tick.is-end { top: -6px; height: 13px; opacity: .6; transform: translateX(-50%) rotate(45deg); }
-  .orea-sketch__dim-label {
-    position: absolute; bottom: 9px; transform: translateX(-50%);
-    font: 400 10px/1 "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
-    opacity: .35; transition: opacity .6s ease;
-  }
-  .orea-sketch__dim-label.is-active { opacity: .9; }
-
-  @media (max-width: 767px) {
-    .orea-sketch__dim { top: calc(100% + 14px); }
-    .orea-sketch__dim-label { font-size: 9px; letter-spacing: .1em; }
-  }

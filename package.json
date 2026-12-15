@@ -1,6 +1,6 @@
 {
   "name": "orea",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "description": "Orea – Custom Code für orea-living.com (Webflow, auf Baseline)",
   "private": true,
   "scripts": {
