@@ -1,5 +1,4 @@
-<!-- =====================================================
-   OREA – Hero „Explore“ (Footer Code der Startseite, unter dem Preloader-Code)
+/* OREA – Hero „Explore“ (Modul, unter dem Preloader-Code)
    Nur Desktop (Maus/Trackpad). Auf Touch-Geräten passiert nichts.
 
    1) Cursor-Label: In der Hero hängt „Explore“ am Mauszeiger – nur solange
@@ -21,39 +20,8 @@
                                           Das Script legt die Bilder direkt über
                                           das Video, so laufen sie in der
                                           Parallax mit.
-   ===================================================== -->
-<style>
-  [data-hero-words] .line > div { transition: none; }
-
-  /* Bilder liegen deckungsgleich über dem Video (Script verschiebt sie dorthin) */
-  .orea-hero-media { position: relative; }
-  .orea-hero-media [data-hero-image] {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: 0; display: block !important;
-    pointer-events: none; will-change: opacity;
-  }
-
-  .orea-cursor {
-    position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
-    border-radius: 999px; padding: 7px 12px 6px;
-    background: var(--orea-cursor-bg, #DCE4D7); color: var(--orea-cursor-fg, #0D2127);
-    font: 500 12px/1 "PP Neue Montreal", "Hanken Grotesk", system-ui, sans-serif;
-    letter-spacing: .02em; white-space: nowrap;
-    opacity: 0; transform: translate(-500px, -500px) scale(.6);
-    transform-origin: 0 0; will-change: transform, opacity;
-  }
-  [data-hero-words][data-hero-links] .line > div { cursor: pointer; }
-
-  /* Technische Zeichnung: Hilfslinien je Wort */
-  [data-hero-words] .line > div { position: relative; }
-  .orea-guide { position: absolute; pointer-events: none; background: var(--orea-guide-color, rgba(220, 228, 215, .55)); }
-  .orea-guide--h { left: -16px; right: -16px; height: 1px; transform: scaleX(0); transform-origin: 0 50%; }
-  .orea-guide--v { width: 1px; transform: scaleY(0); transform-origin: 50% 0; }
-  /* Die Zeilenmasken von SplitText würden die Linien über den Rand abschneiden */
-  [data-hero-words].is-drafting .line-mask { overflow: visible !important; }
-</style>
-<script>
-(() => {
+*/
+export function initHeroExplore() {
   if (typeof gsap === "undefined") return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return; // nur Desktop
 
@@ -257,5 +225,4 @@
     const i = indexOf(e.target);
     if (i >= 0 && links[i]) window.location.href = links[i];
   });
-})();
-</script>
+}

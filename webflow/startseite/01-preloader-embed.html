@@ -5,18 +5,9 @@
    Loader-Animation ab; der Footer-Code (orea-loader) übernimmt und
    ruft window.Baseline.preloaderDone() auf.
    Im Webflow Designer per .loader ausgeblendet (Baseline base.css).
+   Styles und Script kommen aus orea.min.css / orea.min.js (siehe head.html,
+   footer.html) – hier steht nur noch das Markup.
    ===================================================== -->
-<style>
-  .orea-loader { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-  .orea-loader__bg { position: absolute; inset: 0; background: var(--orea-loader-bg, #0D2127); pointer-events: auto; }
-  /* Größe: das Logo ist 38 % der SVG-Breite → ca. 140–210 px */
-  .orea-loader__svg { position: absolute; left: 50%; top: 50%; width: var(--orea-loader-size, clamp(360px, 36vw, 560px)); height: auto; aspect-ratio: 1100 / 618.75; transform: translate(-50%, -50%); overflow: visible; color: var(--orea-loader-ink, #DCE4D7); }
-  .orea-loader__svg .ol-ln, .orea-loader__svg .ol-out { fill: none; stroke: currentColor; stroke-width: var(--orea-loader-stroke, 1.4); }  /* Hilfslinien + Kontur gleich, ≈ 0,7 px bei 200 px Logobreite */
-  .orea-loader__svg .ol-fill { fill: currentColor; opacity: 0; }
-  .orea-loader__svg .ol-out, .orea-loader__svg .ol-ln { opacity: 0; }
-  .orea-loader__svg text { fill: currentColor; font: 18px/1 "IBM Plex Mono", ui-monospace, monospace; }
-  @media (prefers-reduced-motion: reduce) { .orea-loader { display: none; } }
-</style>
 <div class="loader orea-loader" data-load-wrap data-load-mode="custom" data-load-timeout="7000" aria-hidden="true">
   <div class="orea-loader__bg" data-load-bg>
     <svg class="orea-loader__svg" viewBox="-340 -249 1100 618.75" preserveAspectRatio="xMidYMid meet" focusable="false">

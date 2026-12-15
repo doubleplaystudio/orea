@@ -1,0 +1,15 @@
+{
+  "name": "orea",
+  "version": "1.0.0",
+  "description": "Orea – Custom Code für orea-living.com (Webflow, auf Baseline)",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "esbuild src/index.js --bundle --format=iife --minify --legal-comments=none --target=es2019 --sourcemap --define:ORA_VERSION=\\\"$npm_package_version\\\" --outfile=dist/orea.min.js",
+    "build:css": "esbuild src/css/index.css --bundle --minify --legal-comments=none --outfile=dist/orea.min.css",
+    "watch": "esbuild src/index.js --bundle --format=iife --sourcemap --define:ORA_VERSION=\\\"dev\\\" --outfile=dist/orea.min.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

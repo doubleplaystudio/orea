@@ -1,14 +1,12 @@
-<!-- =====================================================
-   OREA – Preloader „Technische Zeichnung“ (Footer Code der Startseite)
+/* OREA – Preloader „Technische Zeichnung“ (Modul)
    Läuft nach Baseline (Seiten-Footer-Code steht unter dem Site-Footer-Code).
    Ablauf (≈ 5 s): Hilfslinien → Konturen → Füllung → Konstruktion aus
    → Buchstaben schieben sich aus der Maske → Loader fährt hoch.
    Beim Hochfahren: window.Baseline.preloaderDone() → H1 mit
    split-letter + trigger="preloader" läuft mit derselben Bewegung ein.
    Einmal pro Sitzung; Ausgang frühestens nach window.load.
-   ===================================================== -->
-<script>
-(() => {
+*/
+export function initPreloader() {
   const wrap = document.querySelector(".orea-loader[data-load-wrap]");
   if (!wrap) return;
 
@@ -107,5 +105,4 @@
   const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(r => window.addEventListener("load", r, { once: true }));
   build.play();
   Promise.all([built, loaded]).then(() => exit.play());
-})();
-</script>
+}

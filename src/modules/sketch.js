@@ -1,7 +1,5 @@
-<!-- =====================================================
-   OREA – Skizzen-Animation · Footer Code der Startseite
-   (Page Settings → Before </body>, unter dem bestehenden Code)
-   Braucht GSAP – kommt über Baseline.
+/* OREA – Skizzen-Animation · Modul
+      Braucht GSAP – kommt über Baseline.
 
    Ablauf im Loop (~24 s), startet, sobald die Section ins Bild kommt:
    1) Die Skizze entsteht Strich für Strich wie von Hand
@@ -12,9 +10,8 @@
    4) Der Stift zieht die Skizze über der Vorzeichnung neu → kein leeres Blatt
    Tiefe: Die Kamera driftet langsam und folgt leicht der Maus
    (optional Horizont und frühere Entwürfe im Hintergrund, siehe Embed).
-   ===================================================== -->
-<script>
-(() => {
+*/
+export function initSketch() {
   const root = document.querySelector("[data-orea-sketch]");
   if (!root || typeof gsap === "undefined") return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -214,5 +211,4 @@
   ]).then(() => { ready = true; resize(); sync(); })
     .catch((err) => console.error(err));
   new ResizeObserver(resize).observe(canvas);
-})();
-</script>
+}
