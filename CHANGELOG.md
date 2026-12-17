@@ -2,6 +2,9 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.10 – 2026-12-17
+- Footer-Logo: Fade endet vor der Grundlinie, unten komplett ausgeblendet.
+
 ## 1.0.9 – 2026-12-17
 - Footer-Logo nur noch als Kontur (Salbei 35 %), oben sichtbar, läuft nach unten aus.
   Keine Füllung, keine Hilfslinien. Beim Hineinscrollen zeichnet sich die Kontur. Farbe: `--ofl-line`.

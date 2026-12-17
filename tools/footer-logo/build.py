@@ -23,7 +23,7 @@ for a, b in letters:
 fill = "".join(f'<path d="{d}"/>' for d in paths)
 outline = "".join(f'<path class="ofl-out" pathLength="1" d="{d}"/>' for d in paths)
 y0, y1 = -PAD_TOP, H + PAD_BOT
-svg_markup = f'''<svg viewBox="{VB}" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><defs><linearGradient id="ofl-grad" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}"><stop offset="0.15" stop-color="#fff"/><stop offset="0.90" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ofl-mask" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad)"/></mask></defs><g class="ofl-outline" mask="url(#ofl-mask)">{outline}</g></svg>'''
+svg_markup = f'''<svg viewBox="{VB}" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><defs><linearGradient id="ofl-grad" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}"><stop offset="0.12" stop-color="#fff"/><stop offset="0.80" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ofl-mask" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad)"/></mask></defs><g class="ofl-outline" mask="url(#ofl-mask)">{outline}</g></svg>'''
 (root / "src/modules/footer-logo-svg.js").write_text(
     "// Generiert mit tools/footer-logo/build.py aus assets/orea-logo.svg – nicht von Hand ändern.\n"
     "// Übergang höher/tiefer: offset-Werte der Gradienten in build.py.\n"
