@@ -105,3 +105,19 @@ python zeitkarte.py
 - `prototypes/skizze/` – die Skizzen-Animation mit lokalen Bildern und dem
   gebauten Bundle (über einen lokalen Server öffnen, z. B. `npx serve .` im Repo-Ordner).
 - `prototypes/logo-animation/` – Preloader-Animation als Einzelseite.
+
+## 04 · Scroll-in „Maßlinie“
+
+Jeder Block wird erst vermessen, dann gebaut: Hilfslinien zeichnen die Bildkanten
+(oben/unten ragen sie wie Maßlinien über das Bild hinaus), das Bild baut sich in diesem
+Rahmen von unten auf, die Linien blenden aus, zuletzt kommen Headline und Tags.
+Blöcke einer Reihe starten versetzt.
+
+Attribute: `data-orea-reveal` (Block). Optional `data-orea-reveal-media` (Bild-Element,
+Standard `.aspect-ratio`) und `data-orea-reveal-text` (Standard: Headlines + `.tag`).
+Linienfarbe über `--orea-guide-color`.
+
+## 05 · Cursor-Label
+
+`data-orea-cursor="Explore"` auf jedes Element; optional `data-orea-cursor-idle="0.8"`.
+Ein Label für die ganze Seite, die Hero nutzt dasselbe.

@@ -21,6 +21,8 @@
                                           das Video, so laufen sie in der
                                           Parallax mit.
 */
+import { attachCursor } from "./cursor.js";
+
 export function initHeroExplore() {
   if (typeof gsap === "undefined") return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return; // nur Desktop
@@ -43,57 +45,10 @@ export function initHeroExplore() {
   });
   if (media) media.classList.add("orea-hero-media");
 
-  /* ---------- Cursor-Label ---------- */
-  const label = document.createElement("div");
-  label.className = "orea-cursor";
-  label.setAttribute("aria-hidden", "true");
-  label.textContent = hero.getAttribute("data-hero-explore-text") || "Explore";
-  document.body.appendChild(label);
-
-  const OFFSET = 18;
-  const moveX = gsap.quickTo(label, "x", { duration: T(0.45), ease: "power3.out" });
-  const moveY = gsap.quickTo(label, "y", { duration: T(0.45), ease: "power3.out" });
-  let mx = 0, my = 0, active = -1;
-  const place = (instant) => {
-    const w = label.offsetWidth, h = label.offsetHeight;
-    let x = mx + OFFSET, y = my + OFFSET;
-    if (x + w > window.innerWidth - 12) x = mx - OFFSET - w;   // rechts kein Platz → links
-    if (y + h > window.innerHeight - 12) y = my - OFFSET - h;  // unten kein Platz → oben
-    if (instant) gsap.set(label, { x, y });
-    else { moveX(x); moveY(y); }
-  };
-
-  /* ---------- Sichtbarkeit: nur bei Bewegung ---------- */
-  const IDLE = (parseFloat(hero.getAttribute("data-hero-explore-idle")) || 0.8) * 1000;
-  let inside = false, visible = false, idleTimer = 0;
-  const show = () => {
-    if (visible) return;
-    visible = true;
-    gsap.to(label, { opacity: 1, scale: 1, duration: T(.35), ease: "back.out(2)", overwrite: "auto" });
-  };
-  const hide = () => {
-    if (!visible) return;
-    visible = false;
-    gsap.to(label, { opacity: 0, scale: .4, duration: T(.3), ease: "power2.in", overwrite: "auto" });
-  };
-
-  hero.addEventListener("pointermove", (e) => {
-    mx = e.clientX; my = e.clientY;
-    place(!inside); // erster Kontakt: sofort an den Zeiger
-    inside = true;
-    show();
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(hide, IDLE);
-  });
-  hero.addEventListener("pointerleave", () => {
-    inside = false;
-    clearTimeout(idleTimer);
-    setActive(-1);
-    hide();
-  });
-  window.addEventListener("scroll", () => {
-    if (inside && hero.getBoundingClientRect().bottom < 0) hero.dispatchEvent(new PointerEvent("pointerleave"));
-  }, { passive: true });
+  /* ---------- Cursor-Label (gemeinsames Modul, siehe cursor.js) ---------- */
+  attachCursor(hero, hero.getAttribute("data-hero-explore-text") || "Explore",
+    parseFloat(hero.getAttribute("data-hero-explore-idle")) || 0.8);
+  hero.addEventListener("pointerleave", () => setActive(-1));
 
   /* ---------- Technische Zeichnung ----------
      Wie im Preloader:

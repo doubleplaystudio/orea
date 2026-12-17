@@ -6,6 +6,8 @@
 import { initPreloader } from "./modules/preloader.js";
 import { initHeroExplore } from "./modules/hero-explore.js";
 import { initSketch } from "./modules/sketch.js";
+import { initCursor } from "./modules/cursor.js";
+import { initReveal } from "./modules/reveal.js";
 
 const run = (name, fn) => {
   try { fn(); } catch (err) { console.error("[orea] " + name, err); }
@@ -15,5 +17,7 @@ const run = (name, fn) => {
 run("preloader", initPreloader);
 run("hero-explore", initHeroExplore);
 run("sketch", initSketch);
+run("cursor", initCursor);
+run("reveal", initReveal);
 
 window.Orea = { version: ORA_VERSION };   // beim Build aus package.json gesetzt

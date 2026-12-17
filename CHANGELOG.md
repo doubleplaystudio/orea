@@ -1,7 +1,14 @@
 # Changelog
 
-> 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen – Stand entspricht 1.0.1.
-> Der nächste Release ist 1.0.3.
+> 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
+
+## 1.0.3 – 2026-12-17
+- Neu: Scroll-in „Maßlinie“ (`data-orea-reveal`). Hilfslinien zeichnen die Bildkanten
+  (oben/unten als Maßlinien über das Bild hinaus), das Bild baut sich von unten im Rahmen
+  auf (Zoom 1.08 → 1), Linien blenden aus, dann Headline und Tags. Blöcke einer Reihe
+  starten versetzt (0,15 s). Bei „Bewegung reduzieren“ keine Animation.
+- Cursor-Label als eigenes Modul (`data-orea-cursor="Explore"`), auf jedem Element nutzbar.
+  Die Hero nutzt dasselbe Label.
 
 ## 1.0.1 – 2026-12-15
 - Skizze: Rückweg ohne Zwischenstand mit harten Linien. Unter der noch voll deckenden

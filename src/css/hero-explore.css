@@ -9,15 +9,6 @@
     pointer-events: none; will-change: opacity;
   }
 
-  .orea-cursor {
-    position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
-    border-radius: 999px; padding: 7px 12px 6px;
-    background: var(--orea-cursor-bg, #DCE4D7); color: var(--orea-cursor-fg, #0D2127);
-    font: 500 12px/1 "PP Neue Montreal", "Hanken Grotesk", system-ui, sans-serif;
-    letter-spacing: .02em; white-space: nowrap;
-    opacity: 0; transform: translate(-500px, -500px) scale(.6);
-    transform-origin: 0 0; will-change: transform, opacity;
-  }
   [data-hero-words][data-hero-links] .line > div { cursor: pointer; }
 
   /* Technische Zeichnung: Hilfslinien je Wort */

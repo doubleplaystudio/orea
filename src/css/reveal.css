@@ -1,0 +1,15 @@
+/* Orea – Scroll-in „Maßlinie“ */
+.orea-reveal-frame { position: absolute; pointer-events: none; z-index: 2; }
+.orea-reveal-line {
+  position: absolute; display: block;
+  background: var(--orea-guide-color, rgba(220, 228, 215, .55));
+}
+/* oben/unten ragen wie Maßlinien über das Bild hinaus */
+.orea-reveal-line.is-top,
+.orea-reveal-line.is-bottom { left: -16px; right: -16px; height: 1px; transform-origin: 0 50%; }
+.orea-reveal-line.is-top { top: 0; }
+.orea-reveal-line.is-bottom { bottom: 0; }
+.orea-reveal-line.is-left,
+.orea-reveal-line.is-right { top: 0; bottom: 0; width: 1px; transform-origin: 50% 0; }
+.orea-reveal-line.is-left { left: 0; }
+.orea-reveal-line.is-right { right: 0; }
