@@ -2,6 +2,11 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.13 – 2026-12-17
+- Preloader: Bemaßung zeigt statt „420“ die Koordinaten des Standorts (LV95, gerundet):
+  `E 2'680'844 · N 1'249'436`. Eigener Text über `data-ol-label` am Loader.
+- (1.0.12 wurde als Tag ohne Änderungen angelegt und übersprungen.)
+
 ## 1.0.11 – 2026-12-17
 - Skizze: Fortschrittskreis unten rechts (wie gessi.com), zeigt den Loop; Klick = Pause/Play.
   Abschalten mit `data-orea-progress="false"`, anpassbar über `--orea-progress-color/-size/-inset`.
