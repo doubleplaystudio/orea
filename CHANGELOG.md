@@ -2,6 +2,10 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.4 – 2026-12-17
+- Fix: Bildwechsel in der Hero ging seit 1.0.3 nicht mehr (beim Auslagern des
+  Cursor-Labels war die Variable für das aktive Wort mit entfernt worden).
+
 ## 1.0.3 – 2026-12-17
 - Neu: Scroll-in „Maßlinie“ (`data-orea-reveal`). Hilfslinien zeichnen die Bildkanten
   (oben/unten als Maßlinien über das Bild hinaus), das Bild baut sich von unten im Rahmen

@@ -48,6 +48,7 @@ export function initHeroExplore() {
   /* ---------- Cursor-Label (gemeinsames Modul, siehe cursor.js) ---------- */
   attachCursor(hero, hero.getAttribute("data-hero-explore-text") || "Explore",
     parseFloat(hero.getAttribute("data-hero-explore-idle")) || 0.8);
+  let active = -1;                       // aktuell aktives Wort (-1 = keins)
   hero.addEventListener("pointerleave", () => setActive(-1));
 
   /* ---------- Technische Zeichnung ----------
