@@ -2,6 +2,10 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.9 – 2026-12-17
+- Footer-Logo nur noch als Kontur (Salbei 35 %), oben sichtbar, läuft nach unten aus.
+  Keine Füllung, keine Hilfslinien. Beim Hineinscrollen zeichnet sich die Kontur. Farbe: `--ofl-line`.
+
 ## 1.0.8 – 2026-12-17
 - Footer-Logo dunkel: Füllung 7 %, Kontur 16 %, Hilfslinien 9 % Salbei auf dem Footer-Grund.
   Anpassbar über `--ofl-fill`, `--ofl-line`, `--ofl-guide`.

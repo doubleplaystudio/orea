@@ -3,11 +3,9 @@
    data-orea-footer-logo. Das SVG kommt aus footer-logo-svg.js (Webflow-Embeds
    sind auf 10.000 Zeichen begrenzt, das Logo-SVG ist größer).
 
-   Oben ist das Logo gefüllt, nach unten wird es zur technischen Zeichnung
-   (Kontur + Hilfslinien wie im Preloader) – das macht das SVG allein.
-   Dieses Modul hält die Kontur bei jeder Breite ≈ 1 px fein und spielt
-   beim Hineinscrollen einmal den Aufbau ab:
-   Hilfslinien → Kontur zeichnet sich → Füllung läuft von oben ein.
+   Das Logo als feine Kontur, die nach unten ausläuft (Fade macht das SVG).
+   Dieses Modul hält die Kontur bei jeder Breite ≈ 1 px fein und lässt sie
+   sich beim Hineinscrollen einmal zeichnen.
    Ohne Script (oder bei „Bewegung reduzieren“) steht das fertige Bild da.
 */
 import { FOOTER_LOGO_SVG } from "./footer-logo-svg.js";
@@ -32,23 +30,15 @@ export function initFooterLogo() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window)) return;
 
-  const h = wrap.querySelectorAll(".ofl-guide--h");
-  const v = wrap.querySelectorAll(".ofl-guide--v");
   const out = wrap.querySelectorAll(".ofl-out");
-  const fill = wrap.querySelector(".ofl-fill");
-
-  gsap.set(h, { scaleX: 0 });
-  gsap.set(v, { scaleY: 0 });
   gsap.set(out, { strokeDasharray: 1, strokeDashoffset: 1 });
-  gsap.set(fill, { clipPath: "inset(0% 0% 100% 0%)" });
 
+  // Beim Hineinscrollen zeichnet sich die Kontur Buchstabe für Buchstabe
   const play = () => {
-    gsap.timeline()
-      .to(h, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0)
-      .to(v, { scaleY: 1, duration: .6, ease: "power2.out", stagger: .05 }, .4)
-      .to(out, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: .15 }, .5)
-      .to(fill, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power3.inOut" }, 1.4)
-      .add(() => gsap.set(out, { clearProps: "strokeDasharray,strokeDashoffset" }));
+    gsap.to(out, {
+      strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", stagger: .18,
+      onComplete: () => gsap.set(out, { clearProps: "strokeDasharray,strokeDashoffset" }),
+    });
   };
   const io = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }

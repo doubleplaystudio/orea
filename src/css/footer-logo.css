@@ -1,18 +1,5 @@
-/* Orea – Großes Footer-Logo „Skizze“ – dunkel und zurückhaltend.
-   Farben über Variablen anpassbar (z. B. am Footer-Wrapper):
-   --ofl-fill   Füllung      --ofl-line   Kontur      --ofl-guide   Hilfslinien */
-.orea-footer-logo {
-  width: 100%; line-height: 0;
-  --ofl-fill: rgba(241, 243, 236, .07);
-  --ofl-line: rgba(241, 243, 236, .16);
-  --ofl-guide: rgba(241, 243, 236, .09);
-}
+/* Orea – Großes Footer-Logo: Kontur mit Fade (oben sichtbar, läuft nach unten aus).
+   Farbe/Deckkraft der Kontur über --ofl-line (z. B. am Footer-Wrapper). */
+.orea-footer-logo { width: 100%; line-height: 0; --ofl-line: rgba(241, 243, 236, .35); }
 .orea-footer-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
-.orea-footer-logo .ofl-fill { fill: var(--ofl-fill); }
 .orea-footer-logo .ofl-out { fill: none; stroke: var(--ofl-line); stroke-width: var(--ofl-stroke, .45); }
-.orea-footer-logo .ofl-guide {
-  stroke: var(--ofl-guide); fill: none;
-  vector-effect: non-scaling-stroke; stroke-width: 1;
-}
-.orea-footer-logo .ofl-guide--h { transform-box: fill-box; transform-origin: 0 50%; }
-.orea-footer-logo .ofl-guide--v { transform-box: fill-box; transform-origin: 50% 0; }
