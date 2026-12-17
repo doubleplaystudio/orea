@@ -2,6 +2,10 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.6 – 2026-12-17
+- Footer-Logo: SVG kommt jetzt aus dem Bundle, das Embed ist nur noch ein leeres div.
+  Grund: Webflow-Embeds sind auf 10.000 Zeichen begrenzt, das SVG wurde abgeschnitten.
+
 ## 1.0.5 – 2026-12-17
 - Neu: Großes Footer-Logo „Skizze“ (Embed `04-footer-logo-embed.html`, `data-orea-footer-logo`).
   Oben gefüllt, nach unten Kontur + Hilfslinien wie im Preloader. Beim Hineinscrollen:

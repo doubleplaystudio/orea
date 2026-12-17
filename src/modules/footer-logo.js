@@ -1,5 +1,7 @@
 /* OREA – Großes Footer-Logo „Skizze“
-   Markup: webflow/startseite/04-footer-logo-embed.html (Attribut data-orea-footer-logo)
+   Embed: webflow/startseite/04-footer-logo-embed.html – nur ein leeres div mit
+   data-orea-footer-logo. Das SVG kommt aus footer-logo-svg.js (Webflow-Embeds
+   sind auf 10.000 Zeichen begrenzt, das Logo-SVG ist größer).
 
    Oben ist das Logo gefüllt, nach unten wird es zur technischen Zeichnung
    (Kontur + Hilfslinien wie im Preloader) – das macht das SVG allein.
@@ -8,9 +10,12 @@
    Hilfslinien → Kontur zeichnet sich → Füllung läuft von oben ein.
    Ohne Script (oder bei „Bewegung reduzieren“) steht das fertige Bild da.
 */
+import { FOOTER_LOGO_SVG } from "./footer-logo-svg.js";
+
 export function initFooterLogo() {
   const wrap = document.querySelector("[data-orea-footer-logo]");
   if (!wrap) return;
+  wrap.innerHTML = FOOTER_LOGO_SVG;   // ersetzt auch alten/abgeschnittenen Inhalt
   const svg = wrap.querySelector("svg");
   if (!svg) return;
 

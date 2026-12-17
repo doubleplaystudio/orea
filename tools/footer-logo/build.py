@@ -23,35 +23,14 @@ for a, b in letters:
 fill = "".join(f'<path d="{d}"/>' for d in paths)
 outline = "".join(f'<path class="ofl-out" pathLength="1" d="{d}"/>' for d in paths)
 y0, y1 = -PAD_TOP, H + PAD_BOT
-html = f'''<!-- =====================================================
-   OREA – Großes Logo im Footer „Skizze“ (Code Embed)
-   Oben gefüllt wie gewohnt, nach unten hin wird es zur technischen
-   Zeichnung: Kontur + Hilfslinien wie im Preloader.
-   Beim Hineinscrollen zeichnen sich Linien und Kontur, die Füllung
-   läuft von oben ein (orea.min.js, Modul footer-logo).
-   Farbe über CSS: color auf .orea-footer-logo (Standard: Salbei #F1F3EC).
-   Übergang höher/tiefer: die offset-Werte der beiden Gradienten unten.
-   Generiert mit tools/footer-logo/build.py
-   ===================================================== -->
-<div class="orea-footer-logo" data-orea-footer-logo aria-label="Orea" role="img">
-  <svg viewBox="{VB}" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">
-    <defs>
-      <linearGradient id="ofl-grad" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}">
-        <stop offset="0.30" stop-color="#fff"/><stop offset="0.78" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="ofl-grad-inv" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}">
-        <stop offset="0.25" stop-color="#fff" stop-opacity="0"/><stop offset="0.70" stop-color="#fff"/>
-      </linearGradient>
-      <mask id="ofl-mask-fill" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad)"/></mask>
-      <mask id="ofl-mask-draw" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad-inv)"/></mask>
-    </defs>
-    <g mask="url(#ofl-mask-draw)">
-      <g class="ofl-guides">{"".join(guides)}</g>
-      <g class="ofl-outline">{outline}</g>
-    </g>
-    <g class="ofl-fill" mask="url(#ofl-mask-fill)">{fill}</g>
-  </svg>
-</div>
+svg_markup = f'''<svg viewBox="{VB}" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true"><defs><linearGradient id="ofl-grad" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}"><stop offset="0.30" stop-color="#fff"/><stop offset="0.78" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ofl-grad-inv" gradientUnits="userSpaceOnUse" x1="0" y1="{y0}" x2="0" y2="{y1}"><stop offset="0.25" stop-color="#fff" stop-opacity="0"/><stop offset="0.70" stop-color="#fff"/></linearGradient><mask id="ofl-mask-fill" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad)"/></mask><mask id="ofl-mask-draw" maskUnits="userSpaceOnUse" x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}"><rect x="{-PAD_X}" y="{y0}" width="{W + 2*PAD_X}" height="{y1 - y0}" fill="url(#ofl-grad-inv)"/></mask></defs><g mask="url(#ofl-mask-draw)"><g class="ofl-guides">{"".join(guides)}</g><g class="ofl-outline">{outline}</g></g><g class="ofl-fill" mask="url(#ofl-mask-fill)">{fill}</g></svg>'''
+(root / "src/modules/footer-logo-svg.js").write_text(
+    "// Generiert mit tools/footer-logo/build.py aus assets/orea-logo.svg – nicht von Hand ändern.\n"
+    "// Übergang höher/tiefer: offset-Werte der Gradienten in build.py.\n"
+    "export const FOOTER_LOGO_SVG = " + repr(svg_markup).replace("\\'", "'") + ";\n")
+html = '''<!-- OREA – Großes Logo im Footer „Skizze“ (Code Embed)
+     Das SVG fügt orea.min.js ein (Webflow-Embeds sind auf 10.000 Zeichen begrenzt). -->
+<div class="orea-footer-logo" data-orea-footer-logo role="img" aria-label="Orea"></div>
 '''
 out = root / "webflow/startseite/04-footer-logo-embed.html"
 out.write_text(html)
