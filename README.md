@@ -126,4 +126,4 @@ Ein Label für die ganze Seite, die Hero nutzt dasselbe.
 
 Code Embed `webflow/startseite/04-footer-logo-embed.html` (nur ein leeres div; das SVG liegt in `src/modules/footer-logo-svg.js`, generiert aus `assets/orea-logo.svg`
 mit `tools/footer-logo/build.py`). Oben gefüllt, nach unten Kontur + Hilfslinien.
-Beim Hineinscrollen baut es sich einmal auf. Farbe: `--orea-footer-logo-color`.
+Beim Hineinscrollen baut es sich einmal auf. Farben: `--ofl-fill`, `--ofl-line`, `--ofl-guide`.

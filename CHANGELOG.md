@@ -2,6 +2,10 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.8 – 2026-12-17
+- Footer-Logo dunkel: Füllung 7 %, Kontur 16 %, Hilfslinien 9 % Salbei auf dem Footer-Grund.
+  Anpassbar über `--ofl-fill`, `--ofl-line`, `--ofl-guide`.
+
 ## 1.0.7 – 2026-12-17
 - Footer-Logo subtiler: nur noch Grundlinie + kurze Anschlagstriche, Linien 22 %, Kontur 50 %,
   Füllung bleibt bis knapp über die Mitte voll und läuft erst im unteren Drittel aus.
