@@ -121,3 +121,9 @@ Linienfarbe über `--orea-guide-color`.
 
 `data-orea-cursor="Explore"` auf jedes Element; optional `data-orea-cursor-idle="0.8"`.
 Ein Label für die ganze Seite, die Hero nutzt dasselbe.
+
+## 06 · Footer-Logo „Skizze“
+
+Code Embed `webflow/startseite/04-footer-logo-embed.html` (generiert aus `assets/orea-logo.svg`
+mit `tools/footer-logo/build.py`). Oben gefüllt, nach unten Kontur + Hilfslinien.
+Beim Hineinscrollen baut es sich einmal auf. Farbe: `--orea-footer-logo-color`.

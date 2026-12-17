@@ -1,0 +1,11 @@
+/* Orea – Großes Footer-Logo „Skizze“ */
+.orea-footer-logo { width: 100%; color: var(--orea-footer-logo-color, #F1F3EC); line-height: 0; }
+.orea-footer-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.orea-footer-logo .ofl-fill { fill: currentColor; }
+.orea-footer-logo .ofl-out { fill: none; stroke: currentColor; stroke-width: var(--ofl-stroke, .45); }
+.orea-footer-logo .ofl-guide {
+  stroke: currentColor; stroke-opacity: .45; fill: none;
+  vector-effect: non-scaling-stroke; stroke-width: 1;
+}
+.orea-footer-logo .ofl-guide--h { transform-box: fill-box; transform-origin: 0 50%; }
+.orea-footer-logo .ofl-guide--v { transform-box: fill-box; transform-origin: 50% 0; }

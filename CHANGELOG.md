@@ -2,6 +2,11 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.5 – 2026-12-17
+- Neu: Großes Footer-Logo „Skizze“ (Embed `04-footer-logo-embed.html`, `data-orea-footer-logo`).
+  Oben gefüllt, nach unten Kontur + Hilfslinien wie im Preloader. Beim Hineinscrollen:
+  Hilfslinien → Kontur zeichnet sich → Füllung läuft von oben ein. Kontur bei jeder Breite ≈ 1 px.
+
 ## 1.0.4 – 2026-12-17
 - Fix: Bildwechsel in der Hero ging seit 1.0.3 nicht mehr (beim Auslagern des
   Cursor-Labels war die Variable für das aktive Wort mit entfernt worden).
