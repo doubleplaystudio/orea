@@ -2,6 +2,9 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.14 – 2026-12-17
+- Preloader: Koordinaten stehen unter der Maßlinie statt darüber.
+
 ## 1.0.13 – 2026-12-17
 - Preloader: Bemaßung zeigt statt „420“ die Koordinaten des Standorts (LV95, gerundet):
   `E 2'680'844 · N 1'249'436`. Eigener Text über `data-ol-label` am Loader.
