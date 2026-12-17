@@ -44,8 +44,8 @@ export function initFooterLogo() {
 
   const play = () => {
     gsap.timeline()
-      .to(h, { scaleX: 1, duration: 1.1, ease: "power2.inOut", stagger: .12 }, 0)
-      .to(v, { scaleY: 1, duration: .9, ease: "power2.inOut", stagger: .05 }, .25)
+      .to(h, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0)
+      .to(v, { scaleY: 1, duration: .6, ease: "power2.out", stagger: .05 }, .4)
       .to(out, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: .15 }, .5)
       .to(fill, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power3.inOut" }, 1.4)
       .add(() => gsap.set(out, { clearProps: "strokeDasharray,strokeDashoffset" }));

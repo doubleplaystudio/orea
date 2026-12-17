@@ -2,6 +2,10 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.7 – 2026-12-17
+- Footer-Logo subtiler: nur noch Grundlinie + kurze Anschlagstriche, Linien 22 %, Kontur 50 %,
+  Füllung bleibt bis knapp über die Mitte voll und läuft erst im unteren Drittel aus.
+
 ## 1.0.6 – 2026-12-17
 - Footer-Logo: SVG kommt jetzt aus dem Bundle, das Embed ist nur noch ein leeres div.
   Grund: Webflow-Embeds sind auf 10.000 Zeichen begrenzt, das SVG wurde abgeschnitten.
