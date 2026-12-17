@@ -181,7 +181,7 @@ export function initSketch() {
      Ende und Anfang sehen gleich aus (nur Vorzeichnung), daher keine Naht.
      Der erste Durchlauf startet auf leerem Papier, ab dem zweiten liegt die
      Vorzeichnung darunter (trace = 1, gesetzt beim Wiederholen).          */
-  const tl = gsap.timeline({ paused: true, repeat: -1, onUpdate: render,
+  const tl = gsap.timeline({ paused: true, repeat: -1, onUpdate: () => { render(); ring(); },
     onRepeat: () => { state.trace = 1; render(); } })
     .set(state, { draw: 0, fade: 0 })
     .to(state, { draw: 1.002, duration: DRAW_SECONDS, ease: "none" })           // Stift (Tempo steckt in der Zeit-Karte)
@@ -197,12 +197,40 @@ export function initSketch() {
     .set(state, { wash: 0 })
     .to({}, { duration: 1 });                                                   // kurz nur Vorzeichnung
 
+  /* ---------- Fortschrittskreis (wie gessi.com) – zeigt den Loop, Klick = Pause/Play ----------
+     Abschalten: data-orea-progress="false" am Sketch-Embed. */
+  let userPaused = false;
+  const progressBtn = (!reduce && root.getAttribute("data-orea-progress") !== "false") ? (() => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "orea-progress";
+    b.setAttribute("aria-label", "Animation pausieren");
+    b.innerHTML =
+      '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+      '<circle class="orea-progress__track" cx="28" cy="28" r="26"/>' +
+      '<circle class="orea-progress__bar" cx="28" cy="28" r="26" pathLength="1"/>' +
+      '<g class="orea-progress__pause"><line x1="24.5" y1="22" x2="24.5" y2="34"/><line x1="31.5" y1="22" x2="31.5" y2="34"/></g>' +
+      '<path class="orea-progress__play" d="M24 21.5 L35 28 L24 34.5 Z"/>' +
+      '</svg>';
+    if (getComputedStyle(section).position === "static") section.style.position = "relative";
+    section.appendChild(b);
+    b.addEventListener("click", () => {
+      userPaused = !userPaused;
+      b.classList.toggle("is-paused", userPaused);
+      b.setAttribute("aria-label", userPaused ? "Animation abspielen" : "Animation pausieren");
+      sync();
+    });
+    return b;
+  })() : null;
+  const bar = progressBtn && progressBtn.querySelector(".orea-progress__bar");
+  function ring() { if (bar) bar.style.strokeDashoffset = String(1 - tl.progress()); }
+
   /* ---------- Start erst, wenn die Section im Bild ist; außerhalb pausieren ---------- */
   let visible = false, started = false;
   const sync = () => {
     if (!ready) return;
     if (reduce) { Object.assign(state, { draw: 1.002, wash: 1, fade: 0, trace: 0 }); last = ""; return render(); }
-    if (visible) {
+    if (visible && !userPaused) {
       if (!started) { started = true; tl.play(0); } else tl.resume();
       drift.forEach((t) => t.resume());
     } else {

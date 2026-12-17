@@ -2,6 +2,11 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.11 – 2026-12-17
+- Skizze: Fortschrittskreis unten rechts (wie gessi.com), zeigt den Loop; Klick = Pause/Play.
+  Abschalten mit `data-orea-progress="false"`, anpassbar über `--orea-progress-color/-size/-inset`.
+- Footer-Logo aus dem Bundle genommen (Code bleibt im Repo).
+
 ## 1.0.10 – 2026-12-17
 - Footer-Logo: Fade endet vor der Grundlinie, unten komplett ausgeblendet.
 

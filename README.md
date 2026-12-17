@@ -78,6 +78,10 @@ WebGL-Shader, Loop ≈ 25,5 s, startet erst, wenn die Section im Bild ist:
 
 Gerendert wird nur, wenn sich ein Wert ändert; außerhalb des Viewports pausiert alles.
 
+Unten rechts zeigt ein Fortschrittskreis den Loop, Klick = Pause/Play. Abschalten mit
+`data-orea-progress="false"` am Embed; Farbe/Größe/Abstand: `--orea-progress-color`,
+`--orea-progress-size`, `--orea-progress-inset`.
+
 ### Assets
 
 | Datei | Zweck |
@@ -122,7 +126,7 @@ Linienfarbe über `--orea-guide-color`.
 `data-orea-cursor="Explore"` auf jedes Element; optional `data-orea-cursor-idle="0.8"`.
 Ein Label für die ganze Seite, die Hero nutzt dasselbe.
 
-## 06 · Footer-Logo „Skizze“
+## 06 · Footer-Logo „Skizze“ (derzeit nicht im Bundle)
 
 Code Embed `webflow/startseite/04-footer-logo-embed.html` (nur ein leeres div; das SVG liegt in `src/modules/footer-logo-svg.js`, generiert aus `assets/orea-logo.svg`
 mit `tools/footer-logo/build.py`). Feine Kontur, oben sichtbar, läuft nach unten aus.
