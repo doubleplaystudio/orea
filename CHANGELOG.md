@@ -2,6 +2,9 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.16 – 2026-12-23
+- Preloader: Maßlinie unter dem Logo entfernt (inkl. `data-ol-label`). Es bleiben die Hilfslinien um die Buchstaben.
+
 ## 1.0.15 – 2026-12-23
 - Preloader: Koordinaten entfernt, nur noch die Maßlinie. Optional Text über `data-ol-label` am Loader.
 
