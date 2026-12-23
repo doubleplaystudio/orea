@@ -2,6 +2,9 @@
 
 > 1.0.2 (Maßkette als Fortschritt) wurde wieder zurückgenommen.
 
+## 1.0.15 – 2026-12-23
+- Preloader: Koordinaten entfernt, nur noch die Maßlinie. Optional Text über `data-ol-label` am Loader.
+
 ## 1.0.14 – 2026-12-17
 - Preloader: Koordinaten stehen unter der Maßlinie statt darüber.
 

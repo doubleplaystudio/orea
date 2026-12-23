@@ -64,17 +64,20 @@ export function initPreloader() {
     draw(line(cx, cy - 8, cx, cy + 8, C), .38 + i * .05, .2, .6);
   });
 
-  // Bemaßungslinie unter dem Logo, beschriftet mit den Koordinaten des Standorts
-  // (Schweizer Landeskoordinaten LV95, gerundet). Anderer Text: data-ol-label am Loader.
+  // Bemaßungslinie unter dem Logo – ohne Beschriftung.
+  // Optional Text unter der Linie: data-ol-label="…" am Loader.
   const y = 122;
   draw(line(0, 104, 0, y + 4, D), .8, .3, .45);
   draw(line(420, 104, 420, y + 4, D), .82, .3, .45);
   draw(line(0, y, 420, y, D), .9, .45, .7);
   draw(line(-5, y + 5, 5, y - 5, D), 1.25, .12, .9);
   draw(line(415, y + 5, 425, y - 5, D), 1.28, .12, .9);
-  const label = el("text", { x: 210, y: y + 22, "text-anchor": "middle", opacity: 0 }, D);   // unter der Maßlinie
-  label.textContent = wrap.getAttribute("data-ol-label") || "E 2'680'844 · N 1'249'436";
-  build.to(label, { opacity: .85, duration: .3 * S }, 1.2 * S);
+  const labelText = wrap.getAttribute("data-ol-label");
+  if (labelText) {
+    const label = el("text", { x: 210, y: y + 22, "text-anchor": "middle", opacity: 0 }, D);   // unter der Maßlinie
+    label.textContent = labelText;
+    build.to(label, { opacity: .85, duration: .3 * S }, 1.2 * S);
+  }
 
   // Konturen, dann Füllung
   letters.forEach((L, i) => {
